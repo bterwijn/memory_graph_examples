@@ -8,6 +8,7 @@ print("\n=== Create data")
 N = 20
 D = 5
 K = 3  # reduction from D to K dimensions
+assert K <= D, f"dimensionality reduction: {K=} should be smaller or equal to {D=}"
 X = np.random.rand(N, D)
 print(f'{X.shape=}')
 
