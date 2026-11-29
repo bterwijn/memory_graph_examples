@@ -24,7 +24,7 @@ assert np.allclose(u_CX, np.zeros(u_CX.shape)), "not centered at origin"
 
 print("\n=== Compute covariance")
 Covar = np.cov(XC.T, bias=True)
-Covar2 = XC.T @ XC / XC.shape[0]  # alternative way to compute covariance
+Covar2 = XC.T @ XC / N  # alternative way to compute covariance
 assert np.allclose(Covar, Covar2), "Covar and Covar2 should be equal"
 print(f'{Covar.shape=}')
 varX = np.sum(np.diag(Covar))
