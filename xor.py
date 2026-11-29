@@ -1,6 +1,6 @@
 import neural_net as nn
 import numpy as np
-
+np.random.seed(1) # use same random numbers each run
 
 X = np.array([[0, 0],
               [0, 1],
@@ -29,3 +29,7 @@ for i in range(steps):
     print(f'loss: {sum(neural_net.L)}')
     neural_net.backward(T, learning_rate)
     neural_net.clear()  # only for visualization purposes
+
+print("after learning:")
+output = neural_net.forward(T)
+print(output)
