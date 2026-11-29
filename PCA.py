@@ -37,7 +37,7 @@ EigVec = EigVec[:, ::-1]  # reorder to descending EigVal
 print(f'{EigVal.shape=}')
 print(f'{EigVec.shape=}')
 
-print("\n=== Check Eigvec Orthonormality, just to see things are alright, skip this normally")
+print("\n=== Check EigVec Orthonormality, just to see things are alright, skip this normally")
 lengths = np.linalg.norm(EigVec, axis=0)  # compute lengths of column vectors
 assert np.allclose(lengths, np.ones(lengths.shape)), "lengths should be close to 1"
 for c1 in range(EigVec.shape[1]):
