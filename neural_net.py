@@ -207,39 +207,6 @@ class NeuralNet:
         for layer in self.layers:
             layer.clear()
 
-    def save(self, filename):
-        # Save the activation/loss functions (by class name) and all layer
-        # weights; nr_inputs/nr_outputs aren't saved since they can be
-        # inferred from each W's shape when loading.
-        with open(filename, 'wb') as f:
-            np.save(f, np.array(type(self.activation_function).__name__))
-            np.save(f, np.array(type(self.output_activation_function).__name__))
-            np.save(f, np.array(type(self.loss_function).__name__))
-            np.save(f, np.array(len(self.layers)))
-            for layer in self.layers:
-                np.save(f, layer.W)
-
-    def load(self, filename):
-        # Load the activation/loss functions and rebuild the layers from
-        # scratch, using each saved W's shape to infer nr_inputs/nr_outputs.
-        with open(filename, 'rb') as f:
-            activation_name = np.load(f).item()
-            output_activation_name = np.load(f).item()
-            loss_name = np.load(f).item()
-            nr_layers = np.load(f).item()
-            self.activation_function = _ACTIVATION_FUNCTIONS[activation_name]()
-            self.output_activation_function = _ACTIVATION_FUNCTIONS[output_activation_name]()
-            self.loss_function = _LOSS_FUNCTIONS[loss_name]()
-            self.layers = []
-            for _ in range(nr_layers):
-                W = np.load(f)
-                nr_outputs, nr_inputs_plus_bias = W.shape
-                layer = Layer(nr_inputs_plus_bias - 1, nr_outputs)
-                layer.W = W
-                self.layers.append(layer)
-        self.a = None
-        self.L = None
-
     def one_hot_accuracy(self, X_test, T_test):
         output = self.forward(X_test)
         return one_hot_accuracy(output, T_test)
