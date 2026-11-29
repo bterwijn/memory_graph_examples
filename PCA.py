@@ -31,7 +31,9 @@ varX = np.sum(np.diag(Covar))
 print(f'{varX=}')
 
 print("\n=== Eigen Decomposition")
-EigVal, EigVec = np.linalg.eig(Covar)
+EigVal, EigVec = np.linalg.eigh(Covar)  # EigVal in ascending order
+EigVal = EigVal[::-1]     # reorder to descending EigVal
+EigVec = EigVec[:, ::-1]  # reorder to descending EigVal
 print(f'{EigVal.shape=}')
 print(f'{EigVec.shape=}')
 
