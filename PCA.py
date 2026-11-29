@@ -19,8 +19,8 @@ print("\n=== Center X")
 u = np.mean(X, axis=0)
 XC = X - u  # X but shifted so it's centered
 print(f'{XC.shape=}')
-u_CX = np.mean(XC, axis=0)
-assert np.allclose(u_CX, np.zeros(u_CX.shape)), "not centered at origin"
+u_XC = np.mean(XC, axis=0)
+assert np.allclose(u_XC, np.zeros(u_XC.shape)), "not centered at origin"
 
 print("\n=== Compute covariance")
 Covar = np.cov(XC.T, bias=True)
