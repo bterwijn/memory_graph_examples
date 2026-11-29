@@ -1,6 +1,7 @@
 import neural_net as nn
 import numpy as np
 np.random.seed(1) # use same random numbers each run
+mg.extend_numpy()
 
 X = np.array([[0, 0],
               [0, 1],
