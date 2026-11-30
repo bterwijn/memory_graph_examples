@@ -4,6 +4,7 @@ np.random.seed(1) # use same random numbers each run
 
 import memory_graph as mg
 mg.extend_numpy()
+mg.config.precision = 3  # only show 3 decimals
 
 X = np.array([[0, 0],
               [0, 1],
