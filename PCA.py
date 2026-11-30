@@ -3,6 +3,8 @@ import numpy as np
 
 mg.extend_numpy()  # show ndarray as table
 mg.config.type_to_slicer[np.ndarray] = (mg.Slicer(), mg.Slicer())  # show full matrices
+mg.config.precision = 2  # round to 3 digits
+mg.spline('polyline')  # avoid reference overlap
 
 print("\n=== Create data")
 N = 20
@@ -10,29 +12,33 @@ D = 5
 K = 3  # reduction from D to K dimensions
 assert K <= D, f"dimensionality reduction: {K=} should be smaller or equal to {D=}"
 X = np.random.rand(N, D)
+X *= 10  # scale
+X += np.ones((1, D)) * 20  # move
 print(f'{X.shape=}')
 
 print("\n=== Center X")
 u = np.mean(X, axis=0)
 XC = X - u  # X but shifted so it's centered
 print(f'{XC.shape=}')
-u_CX = np.mean(XC, axis=0)
-assert np.allclose(u_CX, np.zeros(u_CX.shape)), "not centered at origin"
+u_XC = np.mean(XC, axis=0)
+assert np.allclose(u_XC, np.zeros(u_XC.shape)), "not centered at origin"
 
 print("\n=== Compute covariance")
 Covar = np.cov(XC.T, bias=True)
-Covar2 = XC.T @ XC / XC.shape[0]  # alternative way to compute covariance
+Covar2 = XC.T @ XC / N  # alternative way to compute covariance
 assert np.allclose(Covar, Covar2), "Covar and Covar2 should be equal"
 print(f'{Covar.shape=}')
 varX = np.sum(np.diag(Covar))
 print(f'{varX=}')
 
 print("\n=== Eigen Decomposition")
-EigVal, EigVec = np.linalg.eig(Covar)
+EigVal, EigVec = np.linalg.eigh(Covar)  # EigVal in ascending order
+EigVal = EigVal[::-1]     # reorder to descending EigVal
+EigVec = EigVec[:, ::-1]  # reorder to descending EigVal
 print(f'{EigVal.shape=}')
 print(f'{EigVec.shape=}')
 
-print("\n=== Check Eigvec Orthonormality, just to see things are alright, skip this normally")
+print("\n=== Check EigVec Orthonormality, just to see things are alright, skip this normally")
 lengths = np.linalg.norm(EigVec, axis=0)  # compute lengths of column vectors
 assert np.allclose(lengths, np.ones(lengths.shape)), "lengths should be close to 1"
 for c1 in range(EigVec.shape[1]):
