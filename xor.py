@@ -29,8 +29,8 @@ neural_net = nn.NeuralNet(nr_inputs, layers,
 steps = 1000
 for i in range(steps):
     neural_net.forward(X)
-    neural_net.compute_loss(T)
-    print(f'{i+1}/{steps} loss: {sum(neural_net.L)}')
+    loss = neural_net.compute_loss(T)
+    print(f'{i+1}/{steps} loss: {sum(loss)}')
     neural_net.backward(T, learning_rate)
     neural_net.clear()  # only for visualization purposes
 
