@@ -84,20 +84,6 @@ class CategoricalCrossEntropyLoss:
             return a - t
         return None
 
-# Registries mapping a class's name to the class itself, used by
-# NeuralNet.save()/load() to serialize/reconstruct the activation and loss
-# functions by name (since they carry no data, the name is all that's needed).
-_ACTIVATION_FUNCTIONS = {
-    SigmoidActivation.name : SigmoidActivation,
-    SoftmaxActivation.name : SoftmaxActivation,
-    IdentityActivation.name: IdentityActivation,
-}
-
-_LOSS_FUNCTIONS = {
-    SquaredErrorLoss.name           : SquaredErrorLoss,
-    CategoricalCrossEntropyLoss.name: CategoricalCrossEntropyLoss,
-}
-
 class Layer:
     def __init__(self, nr_inputs, nr_outputs):
         print(f'create layer {nr_inputs} x {nr_outputs}')
