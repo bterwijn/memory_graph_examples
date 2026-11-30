@@ -26,7 +26,7 @@ neural_net = nn.NeuralNet(nr_inputs, layers,
                 output_activation_function=nn.SoftmaxActivation(),
                 loss_function=nn.CategoricalCrossEntropyLoss())
 
-steps = 2000
+steps = 1000
 for i in range(steps):
     neural_net.forward(X)
     neural_net.compute_loss(T)
